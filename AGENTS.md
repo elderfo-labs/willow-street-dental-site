@@ -9,6 +9,7 @@ Willow Street Dental is a fictional dental practice. This repository holds its w
 - The fictional-practice notice (`site/src/components/FictionalNotice.tsx`, shown on every route) and the `noindex` robots tag (`site/index.html`, `site/vercel.json`) must stay.
 - `toofi.rules.md` holds the facts Toofi checks every change against. Keep its `toofi-rules` block in step with `practice.ts`; `site/test/rules.test.mjs` checks both agree.
 - No forms, inputs, analytics, photos of people, or anything loaded from another host.
+- `site/pnpm-lock.yaml` holds `oxlint` at `1.86.0` and `playwright-core` at `1.63.0`, inside the `package.json` ranges, and `site/test/lockfile.test.mjs` checks both. `oxlint` `1.95.0` and later crash with `Illegal instruction` on fleet hosts without AVX2, such as `t3-01`. Toofi's container image ships the browser for `playwright-core` `1.63.0` (its Dockerfile's `PLAYWRIGHT_VERSION`), so change `playwright-core` only in step with a change to that image.
 - `main` is the starting site and changes only by pull request. `demo` is Toofi's live branch, changed only by Toofi's publishes and by `scripts/reset-demo.mjs`: never push to it any other way.
 
 ## Commands
