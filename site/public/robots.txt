@@ -1,0 +1,3 @@
+# Every page carries a noindex robots tag, and crawlers only see it if they may fetch the page.
+User-agent: *
+Allow: /
