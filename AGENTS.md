@@ -9,7 +9,7 @@ Willow Street Dental is a fictional dental practice. This repository holds its w
 - The fictional-practice notice (`site/src/components/FictionalNotice.tsx`, shown on every route) and the `noindex` robots tag (`site/index.html`, `site/vercel.json`) must stay.
 - `toofi.rules.md` holds the facts Toofi checks every change against. Keep its `toofi-rules` block in step with `practice.ts`; `site/test/rules.test.mjs` checks both agree.
 - No forms, inputs, analytics, photos of people, or anything loaded from another host.
-- `main` is the starting site and changes only by pull request. `demo` is Toofi's live branch: never push to it except through `scripts/reset-demo.mjs`.
+- `main` is the starting site and changes only by pull request. `demo` is Toofi's live branch, changed only by Toofi's publishes and by `scripts/reset-demo.mjs`: never push to it any other way.
 
 ## Commands
 
@@ -22,6 +22,7 @@ pnpm --dir site build
 pnpm --dir site lint
 pnpm --dir site test
 pnpm --dir site pages   # after build; needs Chromium (CHROMIUM_PATH)
+node --test scripts/    # the reset script's tests
 ```
 
 `pnpm test` is `node --test test/`. Node 22 to 25 run a directory argument as one module, `site/test/index.js`, which imports every `*.test.mjs` beside it; Node 26 runs those files itself. Name new test files `*.test.mjs`.
