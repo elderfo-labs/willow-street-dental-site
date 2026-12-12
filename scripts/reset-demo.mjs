@@ -51,8 +51,10 @@ function readOptions(argv) {
 }
 
 function validBranchName(name) {
-  if (!name || name.startsWith('-')) return false
-  return spawnSync('git', ['check-ref-format', `refs/heads/${name}`], { stdio: 'ignore' }).status === 0
+  if (!name || name.startsWith('-') || name === '@') return false
+  if (/[\x00-\x20\x7f~^:?*[\\]/.test(name)) return false
+  if (name.includes('..') || name.includes('@{') || name.endsWith('.')) return false
+  return name.split('/').every((part) => part !== '' && !part.startsWith('.') && !part.endsWith('.lock'))
 }
 
 function checkOptions(options) {

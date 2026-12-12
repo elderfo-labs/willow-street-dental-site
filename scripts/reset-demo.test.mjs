@@ -72,18 +72,31 @@ function makeFixture({ withDemo = true } = {}) {
   return { root, remote, cwd, tmp, work, main }
 }
 
-function run(fixture, args) {
+function run(fixture, args, extraEnv = {}) {
   return new Promise((resolve) => {
     execFile(
       process.execPath,
       [SCRIPT, '--remote', fixture.remote, ...args],
-      { cwd: fixture.cwd, env: { ...process.env, ...GIT_ENV, TMPDIR: fixture.tmp }, encoding: 'utf8' },
+      { cwd: fixture.cwd, env: { ...process.env, ...GIT_ENV, TMPDIR: fixture.tmp, ...extraEnv }, encoding: 'utf8' },
       (error, stdout, stderr) => {
         assert.deepEqual(fs.readdirSync(fixture.tmp), [], 'TMPDIR is empty after the run')
         resolve({ code: error ? error.code : 0, stdout, stderr, output: stdout + stderr })
       },
     )
   })
+}
+
+function gitSpy(fixture) {
+  const bin = path.join(fixture.root, 'bin')
+  const log = path.join(fixture.root, 'git.log')
+  fs.mkdirSync(bin)
+  const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+  fs.writeFileSync(log, '')
+  fs.writeFileSync(path.join(bin, 'git'), `#!/bin/sh\nprintf '%s\\t%s\\n' "$1" "$2" >> '${log}'\nexec '${realGit}' "$@"\n`, { mode: 0o755 })
+  return {
+    env: { PATH: `${bin}${path.delimiter}${process.env.PATH}` },
+    calls: () => fs.readFileSync(log, 'utf8').split('\n').filter(Boolean).map((line) => line.split('\t')),
+  }
 }
 
 function stub(answer) {
@@ -169,6 +182,7 @@ describe('reset-demo.mjs', () => {
     ['no Toofi choice', () => [], /give --work-dir or --toofi-url/],
     ['both Toofi choices', (f) => ['--work-dir', f.work, '--toofi-url', 'http://127.0.0.1:9', '--dev-user', 'op'], /not both/],
     ['--toofi-url without --dev-user', () => ['--toofi-url', 'http://127.0.0.1:9'], /go together/],
+    ['--branch a..b, not a branch name', (f) => ['--branch', 'a..b', '--work-dir', f.work], /not a branch name/],
   ]
   for (const [name, argsFor, message] of refusals) {
     it(`refuses ${name} with exit 1 and changes nothing`, async () => {
@@ -185,6 +199,30 @@ describe('reset-demo.mjs', () => {
       assert.deepEqual(fs.readdirSync(fixture.work).sort(), workBefore)
     })
   }
+
+  it('runs every git command inside a bare repository under TMPDIR', async () => {
+    const spy = gitSpy(fixture)
+
+    const result = await run(fixture, ['--work-dir', fixture.work], spy.env)
+
+    assert.equal(result.code, 0, result.output)
+    const calls = spy.calls()
+    assert.ok(calls.length >= 4, `git ran ${calls.length} times`)
+    for (const [flag, dir] of calls) {
+      assert.equal(flag, '-C')
+      assert.ok(dir.startsWith(fixture.tmp + path.sep), `git ran in ${dir}, outside TMPDIR`)
+    }
+  })
+
+  it('runs no git at all when it refuses an option', async () => {
+    const spy = gitSpy(fixture)
+
+    for (const args of [['--branch', 'a..b', '--work-dir', fixture.work], ['--from', 'x y', '--work-dir', fixture.work], ['--branch', 'main', '--from', 'demo', '--work-dir', fixture.work]]) {
+      const result = await run(fixture, args, spy.env)
+      assert.equal(result.code, 1, result.output)
+    }
+    assert.deepEqual(spy.calls(), [])
+  })
 
   it('resets demo before calling Toofi and deletes toofi/ branches after it', async () => {
     const server = await stub({ status: 200, body: '{"ok":true}' })
