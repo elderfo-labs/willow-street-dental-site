@@ -20,7 +20,7 @@ export const hours: DayHours[] = [
 export const hoursSummary = 'Mon, Tue & Thu 7:30–4:30 · Wed 10–7 · Fri 8–1 · Sat & Sun closed'
 
 export const emergencyPolicy =
-  'If you have a toothache, a broken tooth or swelling, call us as soon as we open. We keep time free every weekday for same-day emergencies. When we are closed, our voicemail tells you what to do next, and for trouble breathing or swallowing, call 911.'
+  'If you have a toothache, swelling, or a broken tooth, call us as soon as we open. We hold spots every weekday for same-day urgent care. After hours, our voicemail explains what to do next. If you have trouble breathing or swallowing, call 911 right away.'
 
 export type Person = {
   id: string
@@ -32,8 +32,8 @@ export type Person = {
 }
 
 export const team: Person[] = [
-  { id: 'brackenbury', name: 'Dr. Isolde Brackenbury', short: 'Dr. Brackenbury', role: 'Dentist', credential: 'DDS', fact: 'Likes to explain every step before she starts. Spends weekends at the community garden.' },
-  { id: 'fenwright', name: 'Dr. Cormac Fenwright', short: 'Dr. Fenwright', role: 'Dentist', credential: 'DDS', fact: 'Sees most of our youngest patients. Coaches a little-league team in the spring.' },
-  { id: 'gorsewick', name: 'Philippa Gorsewick', short: 'Philippa', role: 'Hygienist', credential: 'RDH', fact: 'Gentle cleanings and honest advice. Keeps a jar of sugar-free mints at her chair.' },
-  { id: 'thornacre', name: 'Rosalind Thornacre', short: 'Rosalind', role: 'Front desk', fact: 'Answers the phone, books your visits and checks your benefits before you arrive.' },
+  { id: 'brackenbury', name: 'Dr. Isolde Brackenbury', short: 'Dr. Brackenbury', role: 'Dentist', credential: 'DDS', fact: 'Walks you through every step before she begins. On weekends, you can usually find her at the community garden.' },
+  { id: 'fenwright', name: 'Dr. Cormac Fenwright', short: 'Dr. Fenwright', role: 'Dentist', credential: 'DDS', fact: 'Sees most of our youngest patients and keeps visits relaxed. Coaches a local youth baseball team in the spring.' },
+  { id: 'gorsewick', name: 'Philippa Gorsewick', short: 'Philippa', role: 'Hygienist', credential: 'RDH', fact: 'Known for gentle cleanings and straightforward advice. Keeps a jar of sugar-free mints right by her chair.' },
+  { id: 'thornacre', name: 'Rosalind Thornacre', short: 'Rosalind', role: 'Front desk', fact: 'Answers your calls and texts, schedules your visits, and checks your insurance benefits ahead of time.' },
 ]

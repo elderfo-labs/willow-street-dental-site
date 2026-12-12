@@ -37,7 +37,7 @@ Every fact lives once, in `site/src/content/practice.ts`: the name, phone, email
     "addresses": [{ "label": "Office", "street": "62 Willowmere Way", "city": "Lindenmoor", "state": "NE", "zip": "68997" }]
   },
   "state": "NE",
-  "emergencyPolicy": "If you have a toothache, a broken tooth or swelling, call us as soon as we open. We keep time free every weekday for same-day emergencies. When we are closed, our voicemail tells you what to do next, and for trouble breathing or swallowing, call 911.",
+  "emergencyPolicy": "If you have a toothache, swelling, or a broken tooth, call us as soon as we open. We hold spots every weekday for same-day urgent care. After hours, our voicemail explains what to do next. If you have trouble breathing or swallowing, call 911 right away.",
   "providers": [
     { "name": "Isolde Brackenbury", "credential": "DDS", "licenseNumber": "" },
     { "name": "Cormac Fenwright", "credential": "DDS", "licenseNumber": "" },

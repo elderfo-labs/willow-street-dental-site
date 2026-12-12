@@ -10,7 +10,7 @@ const initials = (name: string) =>
 
 export default function Team() {
   return (
-    <Page route="team" title="Our team" intro="The people you will meet at your visit.">
+    <Page route="team" title="Our team" intro="Meet the small team you will see at every visit.">
       <ul className="grid gap-6 sm:grid-cols-2">
         {team.map((p) => (
           <li key={p.id} className="flex gap-4 rounded-xl border border-willow-200 bg-white p-5">

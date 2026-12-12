@@ -5,7 +5,7 @@ import { emergencyPolicy, practice } from '@/content/practice'
 export default function Contact() {
   const { address } = practice
   return (
-    <Page route="contact" title="Contact" intro="Call or text to book, or to ask us anything.">
+    <Page route="contact" title="Contact" intro="Call or text us to book a visit or ask a question.">
       <BookingLine />
       <dl className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-[10rem_1fr]">
         <dt className="font-semibold">Phone and text</dt>
