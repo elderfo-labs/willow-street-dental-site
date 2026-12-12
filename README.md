@@ -14,7 +14,7 @@ The site is built like Manawaroa's other dental sites (Vite, React, TypeScript, 
 
 ## Run it
 
-Needs Node 26 and pnpm 12. Run these commands from the repository root:
+Needs Node 22.18 or later and pnpm 12. Run these commands from the repository root:
 
 ```sh
 pnpm --dir site install --frozen-lockfile

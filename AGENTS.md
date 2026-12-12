@@ -13,7 +13,7 @@ Willow Street Dental is a fictional dental practice. This repository holds its w
 
 ## Commands
 
-Run from the repository root, with Node 26 and pnpm 12:
+Run from the repository root, with Node 22.18 or later and pnpm 12:
 
 ```sh
 pnpm --dir site install --frozen-lockfile
@@ -24,4 +24,6 @@ pnpm --dir site test
 pnpm --dir site pages   # after build; needs Chromium (CHROMIUM_PATH)
 ```
 
-CI (`.github/workflows/ci.yml`, check `site`) runs all of them, and `pages` again on a build under Toofi's preview path (`--base /v/live/`).
+`pnpm test` is `node --test test/`. Node 22 to 25 run a directory argument as one module, `site/test/index.js`, which imports every `*.test.mjs` beside it; Node 26 runs those files itself. Name new test files `*.test.mjs`.
+
+CI (`.github/workflows/ci.yml`, check `site`, Node 22) runs all of them, and `pages` again on a build under Toofi's preview path (`--base /v/live/`).

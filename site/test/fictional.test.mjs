@@ -19,6 +19,7 @@ const US_PHONE = new RegExp(
     String.raw`(?<![\w+])(?:\+?1[ .-]?)?\([2-9]\d{2}\)[ .-]?[2-9]\d{2}[ .-]?\d{4}(?!\d)`,
     String.raw`(?<![\w+(.-])(?:\+?1([ .-]))?[2-9]\d{2}([ .-])[2-9]\d{2}\2\d{4}(?!\d)`,
     String.raw`(?:\b(?:tel|sms|callto):\+?|(?<![\w+])\+)1?[2-9]\d{2}[2-9]\d{6}(?!\d)`,
+    String.raw`(?<![\w.+])1?[2-9]\d{2}[2-9]\d{6}(?!\w|\.\d)`,
   ].join('|'),
   'g',
 )
@@ -63,6 +64,20 @@ describe('the fictional-data checks', () => {
     assert.deepEqual(problemsIn('(402) 555-0167, tel:+14025550167, Lindenmoor, NE 68997'), [])
     assert.deepEqual(problemsIn('(402) 555-0199'), ['phone (402) 555-0199'])
     assert.deepEqual(problemsIn('Lindenmoor, NE 68100'), ['ZIP NE 68100'])
+  })
+
+  it('pass the practice phone written as bare digits and fail any other', () => {
+    assert.deepEqual(problemsIn('call 4025550167 or 14025550167.'), [])
+    assert.deepEqual(problemsIn('4025550199'), ['phone 4025550199'])
+    assert.deepEqual(problemsIn('14025550199'), ['phone 14025550199'])
+    assert.deepEqual(problemsIn('call 4025550199.'), ['phone 4025550199'])
+  })
+
+  it('do not count other long numbers as phones', () => {
+    assert.deepEqual(problemsIn('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'), [])
+    assert.deepEqual(problemsIn('id 1402555019912, short 402555016, built 2026-12-12'), [])
+    assert.deepEqual(problemsIn('pi is 3.4025550199 and v1.4025550199'), [])
+    assert.deepEqual(problemsIn('4025550199abc and 0125550199 and 4021550199'), [])
   })
 
   it('fail a denied name in any case', () => {
