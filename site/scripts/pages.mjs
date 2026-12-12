@@ -85,10 +85,12 @@ try {
       page.on('console', (msg) => {
         if (msg.type() === 'error') fail(`console error: ${msg.text()}`)
       })
-      page.on('request', (req) => {
-        const url = new URL(req.url())
-        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== origin) fail(`request to another host: ${req.url()}`)
-      })
+      const offHost = (raw) => {
+        const url = new URL(raw)
+        if (['http:', 'https:', 'ws:', 'wss:'].includes(url.protocol) && url.host !== new URL(origin).host) fail(`request to another host: ${raw}`)
+      }
+      page.on('request', (req) => offHost(req.url()))
+      page.on('websocket', (ws) => offHost(ws.url()))
       page.on('requestfailed', (req) => fail(`request failed: ${req.url()} (${req.failure()?.errorText})`))
 
       await page.goto(`${origin}${base}${check.path}`, { waitUntil: 'networkidle' })
