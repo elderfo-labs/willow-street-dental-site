@@ -35,5 +35,5 @@ export const team: Person[] = [
   { id: 'brackenbury', name: 'Dr. Isolde Brackenbury', short: 'Dr. Brackenbury', role: 'Dentist', credential: 'DDS', fact: 'Walks you through every step before she begins. On weekends, you can usually find her at the community garden.' },
   { id: 'fenwright', name: 'Dr. Cormac Fenwright', short: 'Dr. Fenwright', role: 'Dentist', credential: 'DDS', fact: 'Sees most of our youngest patients and keeps visits relaxed. Coaches a local youth baseball team in the spring.' },
   { id: 'gorsewick', name: 'Philippa Gorsewick', short: 'Philippa', role: 'Hygienist', credential: 'RDH', fact: 'Known for gentle cleanings and straightforward advice. Keeps a jar of sugar-free mints right by her chair.' },
-  { id: 'thornacre', name: 'Rosalind Thornacre', short: 'Rosalind', role: 'Front desk', fact: 'Answers your calls and texts, schedules your visits, and checks your insurance benefits ahead of time.' },
+  { id: 'thornacre', name: 'Rosalind Thornacre', short: 'Rosalind', role: 'Front desk', fact: 'Answers your calls and texts, schedules your visits, and checks your insurance benefits before you arrive.' },
 ]
